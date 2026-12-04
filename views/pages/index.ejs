@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <%- include('../sections/head'); %>
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+
+    <%- include('../sections/menu'); %>
+
+    <main class="container mt-5">
+
+        <div class="text-center mb-5">
+            <h1>Control de citas</h1>
+            <p>Bienvenido al sistema de registro de citas de la barbería.</p>
+        </div>
+
+        <div class="row justify-content-center g-4">
+            <div class="col-md-5">
+                <div class="card text-center h-100">
+                    <div class="card-header bg-success text-white">
+                        <h4>Apartado Cliente</h4>
+                    </div>
+                    <div class="card-body">
+                        <p>Agenda tu cita seleccionando servicio, fecha y hora.</p>
+                        <a href="/insertarCita" class="btn btn-success w-100">
+                            Agendar cita
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-5">
+                <div class="card text-center h-100">
+                    <div class="card-header bg-dark text-white">
+                        <h4>Apartado Barbero</h4>
+                    </div>
+                    <div class="card-body">
+                        <p>Consulta, modifica o elimina las citas registradas.</p>
+                        <a href="/listaCitas" class="btn btn-dark w-100">
+                            Gestionar citas
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <%- include('../sections/footer'); %>
+
+</body>
+
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <%- include('../sections/head'); %>
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+
+    <%- include('../sections/menuBarbero'); %>
+
+    <main class="container mt-5 mb-5">
+
+        <div class="row justify-content-center">
+
+            <div class="col-md-8">
+
+                <div class="card">
+
+                    <div class="card-header bg-dark text-white">
+                        <h3>Modificar cita</h3>
+                    </div>
+
+                    <div class="card-body">
+
+                        <form action="/modificarCita" method="POST">
+
+                            <input type="hidden" name="idcita" value="<%= cita[0].idcita %>">
+
+                            <div class="mb-3">
+                                <label class="form-label">Nombre del cliente</label>
+                                <input type="text" name="nombreCliente" class="form-control"
+                                    value="<%= cita[0].nombreCliente %>" maxlength="100" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Teléfono</label>
+                                <input type="tel" name="telefono" class="form-control"
+                                    value="<%= cita[0].telefono %>" maxlength="15" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Servicio</label>
+                                <select name="servicio" class="form-select" required>
+                                <option value="Corte" <%= cita[0].servicio === 'Corte' ? 'selected' : '' %>>
+                                  Corte - $100
+                                </option>
+                                <option value="Arreglo de barba" <%= cita[0].servicio === 'Arreglo de barba' ? 'selected' : '' %>>
+                                 Arreglo de barba - $50
+                                </option>
+                                <option value="Corte y barba" <%= cita[0].servicio === 'Corte y barba' ? 'selected' : '' %>>
+                                 Corte y barba - $150
+                                </option>
+                                </select>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Fecha</label>
+                                    <input type="date" name="fecha" class="form-control"
+                                        value="<%= cita[0].fecha %>" required>
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Hora</label>
+                                    <input type="time" name="hora" class="form-control"
+                                        value="<%= cita[0].hora.slice(0, 5) %>" required>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Estado de la cita</label>
+                                <select name="estado" class="form-select" required>
+                                    <option value="Pendiente" <%= cita[0].estado === 'Pendiente' ? 'selected' : '' %>>
+                                        Pendiente
+                                    </option>
+                                    <option value="Finalizada" <%= cita[0].estado === 'Finalizada' ? 'selected' : '' %>>
+                                        Finalizada
+                                    </option>
+                                    <option value="Cancelada" <%= cita[0].estado === 'Cancelada' ? 'selected' : '' %>>
+                                        Cancelada
+                                    </option>
+                                </select>
+                            </div>
+
+                            <button type="submit" class="btn btn-warning">
+                                Guardar cambios
+                            </button>
+
+                            <a href="/listaCitas" class="btn btn-secondary">
+                                Cancelar
+                            </a>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <%- include('../sections/footer'); %>
+
+</body>
+
+</html>

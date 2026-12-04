@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <%- include('../sections/head'); %>
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+
+    <%- include('../sections/menuBarbero'); %>
+
+    <main class="container mt-5">
+
+        <h1>Listado de citas</h1>
+
+        <div class="card mt-4">
+
+            <div class="card-header bg-dark text-white">
+                Citas registradas
+            </div>
+
+            <div class="card-body table-responsive">
+
+                <table class="table table-bordered table-striped">
+
+                    <thead class="table-dark">
+                        <tr>
+                            <th>ID</th>
+                            <th>Cliente</th>
+                            <th>Teléfono</th>
+                            <th>Servicio</th>
+                            <th>Fecha</th>
+                            <th>Hora</th>
+                            <th>Precio</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <% cita.forEach((c) => { %>
+                            <tr>
+                                <td><%= c.idcita %></td>
+                                <td><%= c.nombreCliente %></td>
+                                <td><%= c.telefono %></td>
+                                <td><%= c.servicio %></td>
+                                <td><%= c.fecha %></td>
+                                <td><%= c.hora %></td>
+                                <td>$<%= c.precio %></td>
+
+                                <td>
+                                    <form action="/cambiarEstado" method="POST">
+                                        <input type="hidden" name="idcita" value="<%= c.idcita %>">
+                                        <select name="estado"
+                                            class="form-select form-select-sm
+                                            <%= c.estado === 'Pendiente' ? 'bg-warning text-dark' :
+                                                c.estado === 'Finalizada' ? 'bg-success text-white' :
+                                                c.estado === 'Cancelada' ? 'bg-danger text-white' : '' %>"
+                                            onchange="this.form.submit()">
+
+                                            <option value="Pendiente" <%= c.estado === 'Pendiente' ? 'selected' : '' %>>
+                                                Pendiente
+                                            </option>
+                                            <option value="Finalizada" <%= c.estado === 'Finalizada' ? 'selected' : '' %>>
+                                                Finalizada
+                                            </option>
+                                            <option value="Cancelada" <%= c.estado === 'Cancelada' ? 'selected' : '' %>>
+                                                Cancelada
+                                            </option>
+                                        </select>
+                                    </form>
+                                </td>
+
+                                <td>
+                                    <a href="/buscarCita/<%= c.idcita %>" class="btn btn-warning btn-sm">
+                                        Modificar
+                                    </a>
+
+                                    <a href="/eliminarCita/<%= c.idcita %>" class="btn btn-danger btn-sm"
+                                        onclick="return confirm('¿Estas seguro de eliminar esta cita?');">
+                                        Eliminar
+                                    </a>
+                                </td>
+                            </tr>
+                        <% }); %>
+
+                        <% if (cita.length === 0) { %>
+                            <tr>
+                                <td colspan="9" class="text-center">
+                                    No hay citas registradas.
+                                </td>
+                            </tr>
+                        <% } %>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <%- include('../sections/footer'); %>
+
+</body>
+
+</html>

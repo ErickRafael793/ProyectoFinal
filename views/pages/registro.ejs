@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <%- include('../sections/head'); %>
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+
+
+    <main class="container mt-5 mb-5">
+
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+
+                <div class="card">
+
+                    <div class="card-header bg-dark text-white">
+                        <h3>Registro de cliente</h3>
+                    </div>
+
+                    <div class="card-body">
+
+                        <form action="/registro" method="POST">
+
+                            <div class="mb-3">
+                                <label class="form-label">Nombre</label>
+
+                                <input type="text" name="nombre"
+                                    class="form-control" required>
+                            </div>
+                            <div class="mb-3">
+                              <label class="form-label">Nombre de usuario</label>
+                              <input type="text" name="usuario" class="form-control" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Teléfono</label>
+
+                                <input type="tel" name="telefono"
+                                    class="form-control">
+                            </div>
+
+                            
+
+                            <div class="mb-3">
+                                <label class="form-label">Contraseña</label>
+
+                                <input type="password" name="contrasena"
+                                    class="form-control" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Confirmar contraseña</label>
+
+                                <input type="password" name="confirmarContrasena"
+                                    class="form-control" required>
+                            </div>
+
+                            <button type="submit" class="btn btn-dark">
+                                Registrarme
+                            </button>
+
+                            <a href="/" class="btn btn-secondary">
+                                Regresar
+                            </a>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+
+    <%- include('../sections/footer'); %>
+
+</body>
+</html>

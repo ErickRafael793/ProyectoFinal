@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <%- include('../sections/head'); %>
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+
+    <%- include('../sections/menuUsuario'); %>
+
+    
+    <% if (typeof error !== 'undefined' && error) { %>
+
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        <%= error %>
+
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+    </div>
+
+<% } %>
+
+    <main class="container mt-5 mb-5">
+
+        <div class="row justify-content-center">
+
+            <div class="col-md-8">
+
+                <div class="card">
+
+                    <div class="card-header bg-dark text-white">
+                        <h3>Registrar nueva cita</h3>
+                    </div>
+
+                    <div class="card-body">
+
+                        <form action="/guardarCita" method="POST">
+
+                            <div class="mb-3">
+                                <label class="form-label">Nombre del cliente</label>
+                                <input type="text" name="nombreCliente" class="form-control" maxlength="100" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Teléfono</label>
+                                <input type="tel" name="telefono" class="form-control" maxlength="15" required>
+                            </div>
+
+                            <div class="mb-3">
+                               <label class="form-label">Servicio</label>
+                               <select name="servicio" id="servicio" class="form-control" required>
+                               <option value="">Selecciona un servicio</option>
+                               <option value="Corte">Corte - $100</option>
+                               <option value="Arreglo de barba">Arreglo de barba - $50</option>
+                               <option value="Corte y barba">Corte y barba - $150</option>
+                               </select>
+
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Fecha</label>
+                                    <input type="date" name="fecha" class="form-control" required>
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Hora</label>
+                                    <input type="time" name="hora" class="form-control" required>
+                                </div>
+                            </div>
+
+                           
+
+                            <button type="submit" class="btn btn-success">
+                                Guardar cita
+                            </button>
+
+                            <a href="/" class="btn btn-secondary">
+                                Cancelar
+                            </a>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <%- include('../sections/footer'); %>
+
+</body>
+
+</html>
