@@ -67,7 +67,7 @@ async function validarDisponibilidad(fecha, hora, servicio, idExcluir = null) {
 
 // ruta raiz
 router.get('/', (req, res) => {
-    res.render('pages/login')
+    res.render('pages/index')
 })
 
 // Mostrar registro
@@ -130,7 +130,9 @@ router.post('/iniciarSesion', async (req, res) => {
         })
 
         if (!cuenta || cuenta.contrasena !== contrasena) {
-            return res.send('Usuario o contraseña incorrectos.')
+            return res.render('pages/index', {
+                error: 'Usuario o contraseña incorrectos.'
+            })
         }
 
         if (cuenta.rol === 'cliente') {
@@ -141,12 +143,17 @@ router.post('/iniciarSesion', async (req, res) => {
             return res.redirect('/listaCitas')
         }
 
-        res.send('Tipo de usuario no válido.')
+        res.render('pages/index', {
+            error: 'Tipo de usuario no válido.'
+        })
 
     } catch (e) {
 
         console.log(e)
-        res.send('Error al iniciar sesión.')
+
+        res.render('pages/index', {
+            error: 'Ocurrió un problema al iniciar sesión. Inténtalo nuevamente.'
+        })
 
     }
 })

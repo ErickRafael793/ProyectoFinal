@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 
@@ -5,44 +6,56 @@
     <%- include('../sections/head'); %>
 </head>
 
-<body class="d-flex flex-column min-vh-100">
+<body class="d-flex flex-column min-vh-100 fondo">
+      <% if (typeof error !== 'undefined' && error) { %>
+       <div class="alert alert-danger alert-dismissible fade show" role="alert">
+      <%= error %>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+       </div>
+      <% } %>
+    <main class="container mt-5 mb-5">
 
-    <%- include('../sections/menu'); %>
+        <div class="row justify-content-center">
+            <div class="col-md-6">
 
-    <main class="container mt-5">
+                <div class="card">
 
-        <div class="text-center mb-5">
-            <h1>Control de citas</h1>
-            <p>Bienvenido al sistema de registro de citas de la barbería.</p>
-        </div>
-
-        <div class="row justify-content-center g-4">
-            <div class="col-md-5">
-                <div class="card text-center h-100">
-                    <div class="card-header bg-success text-white">
-                        <h4>Apartado Cliente</h4>
-                    </div>
-                    <div class="card-body">
-                        <p>Agenda tu cita seleccionando servicio, fecha y hora.</p>
-                        <a href="/insertarCita" class="btn btn-success w-100">
-                            Agendar cita
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-md-5">
-                <div class="card text-center h-100">
                     <div class="card-header bg-dark text-white">
-                        <h4>Apartado Barbero</h4>
+                        <h3>Iniciar sesión</h3>
                     </div>
+
                     <div class="card-body">
-                        <p>Consulta, modifica o elimina las citas registradas.</p>
-                        <a href="/listaCitas" class="btn btn-dark w-100">
-                            Gestionar citas
-                        </a>
+
+                        <form action="/iniciarSesion" method="POST">
+
+                           <div class="mb-3">
+                               <label class="form-label">Usuario</label>
+                                <input type="text" name="usuario" class="form-control" required>
+                           </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">
+                                    Contraseña
+                                </label>
+
+                                <input type="password" name="contrasena"
+                                    class="form-control" required>
+                            </div>
+
+                            <button type="submit" class="btn btn-dark">
+                                Iniciar sesión
+                            </button>
+
+                            <a href="/registro" class="btn btn-secondary">
+                                Registrarme
+                            </a>
+
+                        </form>
+
                     </div>
+
                 </div>
+
             </div>
         </div>
 
@@ -51,5 +64,4 @@
     <%- include('../sections/footer'); %>
 
 </body>
-
 </html>
